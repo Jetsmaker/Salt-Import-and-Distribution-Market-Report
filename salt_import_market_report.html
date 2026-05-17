@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>U.S. Salt Import & Distribution — Market Intelligence Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --salt-white: #f5f0e8;
+    --deep-navy: #0d1b2a;
+    --ocean-blue: #1b4965;
+    --mineral-teal: #2d6a7f;
+    --accent-gold: #c9a84c;
+    --accent-amber: #e8b84b;
+    --light-sand: #ede8dc;
+    --mid-gray: #8a9bab;
+    --text-dark: #1a2433;
+    --text-body: #2e3f4f;
+    --section-bg: #f0ece3;
+    --border: rgba(201,168,76,0.3);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--salt-white);
+    color: var(--text-body);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: var(--deep-navy);
+    color: white;
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 200px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,106,127,0.25) 0%, transparent 70%);
+  }
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 900;
+    line-height: 1.1;
+    max-width: 780px;
+    margin-bottom: 24px;
+  }
+  .hero h1 span { color: var(--accent-gold); }
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    max-width: 620px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 860px;
+  }
+  .stat {
+    padding: 22px 24px;
+    background: rgba(13,27,42,0.6);
+  }
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    display: block;
+  }
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    display: block;
+  }
+  .report-meta {
+    margin-top: 36px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 1px;
+  }
+
+  /* ---- LAYOUT ---- */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+  .toc {
+    background: var(--deep-navy);
+    color: white;
+    padding: 40px 60px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .toc h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 6px 32px;
+  }
+  .toc-grid a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: color 0.2s;
+  }
+  .toc-grid a:hover { color: var(--accent-gold); }
+  .toc-grid a span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--accent-gold);
+    margin-right: 8px;
+  }
+
+  /* ---- SECTIONS ---- */
+  section {
+    padding: 64px 60px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  section:nth-child(even) { background: var(--section-bg); }
+  section:nth-child(odd) { background: var(--salt-white); }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mineral-teal);
+    margin-bottom: 10px;
+    display: block;
+  }
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .section-intro {
+    font-size: 16px;
+    color: var(--mid-gray);
+    max-width: 720px;
+    margin-bottom: 40px;
+    border-left: 3px solid var(--accent-gold);
+    padding-left: 18px;
+    font-weight: 300;
+  }
+
+  /* ---- CARDS & GRIDS ---- */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 24px; }
+  .card {
+    background: white;
+    border-radius: 8px;
+    padding: 28px;
+    border: 1px solid rgba(0,0,0,0.07);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.09); }
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+  .card p { font-size: 13.5px; color: #4a5a6b; line-height: 1.6; }
+  .card .tag {
+    display: inline-block;
+    background: rgba(45,106,127,0.1);
+    color: var(--mineral-teal);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+
+  /* ---- MARKET DATA BOXES ---- */
+  .market-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+  }
+  .market-box {
+    background: var(--ocean-blue);
+    color: white;
+    border-radius: 8px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .market-box .mval {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--accent-amber);
+    display: block;
+  }
+  .market-box .mlabel {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 6px;
+    display: block;
+  }
+  .market-box .msub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1px;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ---- TABLES ---- */
+  .table-wrap { overflow-x: auto; margin: 24px 0; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead tr { background: var(--deep-navy); color: white; }
+  thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  tbody tr { border-bottom: 1px solid rgba(0,0,0,0.06); }
+  tbody tr:nth-child(even) { background: rgba(0,0,0,0.02); }
+  tbody tr:hover { background: rgba(201,168,76,0.06); }
+  tbody td { padding: 12px 18px; color: var(--text-body); vertical-align: top; }
+  tbody td:first-child { font-weight: 500; color: var(--text-dark); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .badge-green { background: rgba(34,197,94,0.12); color: #15803d; }
+  .badge-blue { background: rgba(59,130,246,0.12); color: #1d4ed8; }
+  .badge-orange { background: rgba(245,158,11,0.12); color: #92400e; }
+  .badge-red { background: rgba(239,68,68,0.12); color: #b91c1c; }
+
+  /* ---- CALLOUT BOXES ---- */
+  .callout {
+    border-left: 4px solid var(--accent-gold);
+    background: rgba(201,168,76,0.07);
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin: 28px 0;
+  }
+  .callout strong { color: var(--text-dark); font-weight: 600; }
+  .callout.teal { border-left-color: var(--mineral-teal); background: rgba(45,106,127,0.07); }
+  .callout.navy { border-left-color: var(--ocean-blue); background: rgba(27,73,101,0.07); }
+
+  /* ---- NUMBERED STEPS ---- */
+  .steps { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+  .step { display: flex; gap: 20px; align-items: flex-start; }
+  .step-num {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    background: var(--deep-navy);
+    color: var(--accent-gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-body h4 { font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+  .step-body p { font-size: 13.5px; color: #4a5a6b; }
+
+  /* ---- TWO COLUMN ---- */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 24px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ---- COMPETITOR TABLE ---- */
+  .comp-card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin-bottom: 14px;
+  }
+  .comp-name { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--text-dark); margin-bottom: 6px; }
+  .comp-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--mid-gray); margin-bottom: 10px; letter-spacing: 0.5px; }
+  .comp-desc { font-size: 13.5px; color: #4a5a6b; }
+  .comp-weakness {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: #8b4513;
+    background: rgba(245,158,11,0.08);
+    border-left: 3px solid var(--accent-amber);
+    padding: 8px 12px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* ---- STRATEGY PILLARS ---- */
+  .pillars { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+  .pillar {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 20px;
+    background: white;
+    text-align: center;
+  }
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.25);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .pillar h4 { font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+  .pillar p { font-size: 12.5px; color: #5a6a7b; }
+
+  /* ---- RISK MATRIX ---- */
+  .risk-row { display: flex; gap: 16px; margin-bottom: 14px; align-items: center; }
+  .risk-label { width: 240px; flex-shrink: 0; font-size: 13.5px; font-weight: 500; color: var(--text-dark); }
+  .risk-bar-wrap { flex: 1; background: rgba(0,0,0,0.07); border-radius: 4px; height: 10px; overflow: hidden; }
+  .risk-bar { height: 100%; border-radius: 4px; }
+  .risk-high { background: #ef4444; }
+  .risk-med { background: #f59e0b; }
+  .risk-low { background: #22c55e; }
+  .risk-val { width: 60px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--mid-gray); text-align: right; flex-shrink: 0; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--deep-navy);
+    color: rgba(255,255,255,0.45);
+    padding: 36px 60px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer span { color: var(--accent-gold); }
+
+  /* ---- PRINT / UL CLEANUP ---- */
+  ul.styled { padding-left: 0; list-style: none; margin-top: 14px; }
+  ul.styled li {
+    padding: 7px 0 7px 22px;
+    position: relative;
+    font-size: 13.5px;
+    color: #3a4a5b;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  ul.styled li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent-gold);
+    font-size: 12px;
+  }
+  ul.styled.check li::before { content: '✓'; color: #22c55e; }
+  ul.styled.warn li::before { content: '⚠'; color: #f59e0b; }
+
+  h3.sub { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--text-dark); margin: 32px 0 12px; }
+  p.body { margin-bottom: 14px; font-size: 14px; line-height: 1.75; }
+
+  .highlight-box {
+    background: var(--deep-navy);
+    color: white;
+    border-radius: 10px;
+    padding: 32px 36px;
+    margin: 28px 0;
+  }
+  .highlight-box h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 12px; color: var(--accent-gold); }
+  .highlight-box p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.7; }
+
+  .swot { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; margin-top: 24px; }
+  .swot-cell { padding: 26px 28px; }
+  .swot-cell h4 { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+  .swot-cell ul { padding-left: 16px; }
+  .swot-cell ul li { font-size: 13px; margin-bottom: 6px; }
+  .swot-s { background: rgba(27,73,101,0.08); } .swot-s h4 { color: var(--ocean-blue); }
+  .swot-w { background: rgba(239,68,68,0.06); } .swot-w h4 { color: #b91c1c; }
+  .swot-o { background: rgba(34,197,94,0.06); } .swot-o h4 { color: #15803d; }
+  .swot-t { background: rgba(245,158,11,0.08); } .swot-t h4 { color: #92400e; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-tag">Confidential Business Intelligence Report · May 2026</span>
+  <h1>U.S. Salt Import &<br><span>Distribution</span><br>Market Report</h1>
+  <p class="hero-sub">A comprehensive market entry analysis for importing processed salt (pellets, tablets, raw) from Egypt for water softening, de-icing, and industrial applications across the United States.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">$4.19B</span><span class="stat-label">U.S. Salt Market (2024)</span></div>
+    <div class="stat"><span class="stat-val">$1.5B</span><span class="stat-label">Salt for Water Softeners (2024)</span></div>
+    <div class="stat"><span class="stat-val">11%</span><span class="stat-label">Egypt's Share of U.S. Salt Imports</span></div>
+    <div class="stat"><span class="stat-val">85%</span><span class="stat-label">U.S. States with Hard Water</span></div>
+    <div class="stat"><span class="stat-val">6.5%</span><span class="stat-label">CAGR — U.S. Softener Market</span></div>
+  </div>
+  <p class="report-meta">SOURCE DATA: USGS Mineral Commodity Summaries · Allied Market Research · Fortune Business Insights · Market Research Future · Mordor Intelligence</p>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>Contents</h2>
+  <div class="toc-grid">
+    <a href="#market-overview"><span>01</span>Market Overview & Opportunity</a>
+    <a href="#applications"><span>02</span>Salt Applications & Use Cases</a>
+    <a href="#egypt-advantage"><span>03</span>Egypt Supply Advantage</a>
+    <a href="#competitors"><span>04</span>Competitive Landscape</a>
+    <a href="#regulations"><span>05</span>Regulatory & Import Requirements</a>
+    <a href="#channels"><span>06</span>Sales Channels & Distribution</a>
+    <a href="#strategy"><span>07</span>Go-to-Market Strategy</a>
+    <a href="#operations"><span>08</span>Operations & Logistics</a>
+    <a href="#financial"><span>09</span>Financial Projections & Pricing</a>
+    <a href="#risks"><span>10</span>Risk Assessment</a>
+    <a href="#swot"><span>11</span>SWOT Analysis</a>
+    <a href="#action"><span>12</span>Action Plan</a>
+  </div>
+</div>
+
+<!-- SECTION 1: MARKET OVERVIEW -->
+<section id="market-overview">
+  <span class="section-label">Section 01</span>
+  <h2 class="section-title">Market Overview & Opportunity</h2>
+  <p class="section-intro">The U.S. salt market represents one of the most stable and diversified commodity opportunities in the country, anchored by irreplaceable industrial demand and a growing water treatment sector with near-guaranteed repeat purchases.</p>
+
+  <div class="market-strip">
+    <div class="market-box">
+      <span class="mval">$4.91B</span>
+      <span class="mlabel">U.S. Salt Market by 2032</span>
+      <span class="msub">CAGR 2.0%</span>
+    </div>
+    <div class="market-box">
+      <span class="mval">$2.1B</span>
+      <span class="mlabel">Water Softener Salt by 2033</span>
+      <span class="msub">CAGR 4.2%</span>
+    </div>
+    <div class="market-box">
+      <span class="mval">41M</span>
+      <span class="mlabel">Metric Tons U.S. Consumption (2023)</span>
+      <span class="msub">$2.6B value</span>
+    </div>
+    <div class="market-box">
+      <span class="mval">$16.3B</span>
+      <span class="mlabel">Global Industrial Salt (2024)</span>
+      <span class="msub">CAGR 4.34%</span>
+    </div>
+  </div>
+
+  <p class="body">The United States is the world's second-largest salt producer but still relies heavily on imports to satisfy demand. According to the U.S. Geological Survey, Egypt already holds a meaningful 11% share of U.S. salt imports (2019–2022 data), confirming existing trade routes and regulatory familiarity. This creates an established pathway for a new importer-distributor with a direct Egyptian factory relationship — a significant competitive edge.</p>
+
+  <p class="body">The salt market is uniquely attractive because <strong>no economic substitute for sodium chloride exists</strong> in most industrial, de-icing, or water treatment applications. Demand is driven by hard, structural forces: 85% of U.S. water is classified as hard, winter weather is non-negotiable, and chemical manufacturing requires salt as a primary feedstock. This means demand is consistent, recurring, and largely price-inelastic at the end-user level.</p>
+
+  <h3 class="sub">Market Segmentation by Application</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Segment</th>
+          <th>U.S. Market Share</th>
+          <th>Key Driver</th>
+          <th>Growth Outlook</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Highway De-icing / Road Salt</td><td>~42% of volume</td><td>Winter weather events, municipal contracts</td><td><span class="badge badge-orange">Cyclical / Stable</span></td></tr>
+        <tr><td>Chemical Processing (Chlor-alkali)</td><td>~39% of volume</td><td>Chlorine, caustic soda, PVC production</td><td><span class="badge badge-blue">Steady</span></td></tr>
+        <tr><td>Food Processing & Preservation</td><td>~4% of volume</td><td>Meat curing, snack production, dairy</td><td><span class="badge badge-green">Growing</span></td></tr>
+        <tr><td>Water Softener Salt (Residential)</td><td>~3–5% of volume</td><td>Hard water prevalence, appliance protection</td><td><span class="badge badge-green">Strong (6.5% CAGR)</span></td></tr>
+        <tr><td>General Industrial / Redistributors</td><td>~9% of volume</td><td>Multiple industries, fragmented buyers</td><td><span class="badge badge-blue">Steady</span></td></tr>
+        <tr><td>Agriculture (animal licks, soil)</td><td>~3% of volume</td><td>Livestock nutrition, soil treatment</td><td><span class="badge badge-blue">Steady</span></td></tr>
+        <tr><td>Oil & Gas (drilling fluids)</td><td>~1–2% of volume</td><td>Drilling activity cycles</td><td><span class="badge badge-orange">Cyclical</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Key Insight:</strong> While de-icing dominates by volume (cheap, bulk commodity), water softener salt commands the highest margins per ton and the most predictable, recurring demand. For a new market entrant, targeting water softener salt + industrial/boiler salt is the optimal margin-volume balance.
+  </div>
+</section>
+
+<!-- SECTION 2: APPLICATIONS -->
+<section id="applications">
+  <span class="section-label">Section 02</span>
+  <h2 class="section-title">Salt Applications & Use Cases</h2>
+  <p class="section-intro">Your Egyptian factory can produce multiple product grades serving radically different markets. Understanding each application is critical for product specification, packaging, and pricing strategy.</p>
+
+  <h3 class="sub">A. Water Softener Salt — Pellets & Tablets</h3>
+  <p class="body">Water softener salt works through ion exchange — sodium ions replace calcium and magnesium ions in hard water. This is the most relevant product category for your business and requires the highest purity (≥99.5% NaCl). The three main forms are pellets, crystals, and blocks.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🏠</span>
+      <span class="tag">Residential</span>
+      <h3>Home Water Softeners</h3>
+      <p>The largest single customer base. Over 13 million U.S. households use water softeners. Average consumption is 8–10 bags of salt (40 lb each) per year. Sold through hardware stores, big-box retailers, and direct subscription delivery services.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏨</span>
+      <span class="tag">Commercial</span>
+      <h3>Hotels & Hospitality</h3>
+      <p>Hotels, resorts, and motels use high-capacity commercial softeners to protect laundry equipment, dishwashers, and HVAC cooling towers. Require bulk deliveries and consistent supply contracts. High-volume, B2B direct sales opportunity.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🍽️</span>
+      <span class="tag">Commercial</span>
+      <h3>Restaurants & Food Service</h3>
+      <p>Soft water is critical for ice machines, espresso equipment, dishwashers, and steamers. Hard water destroys equipment. Restaurant chains with centralized supply purchasing are ideal institutional clients.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏥</span>
+      <span class="tag">Healthcare</span>
+      <h3>Hospitals & Medical Facilities</h3>
+      <p>Water quality is critical for sterilization equipment, dialysis machines, and pharmaceutical production processes. Hospitals often require pharmaceutical-grade or ultra-pure salt with full documentation trails.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏊</span>
+      <span class="tag">Recreational</span>
+      <h3>Car Washes</h3>
+      <p>Car washes are major consumers of water softener salt — spotless rinse water requires perfectly softened water. Car wash chains are consistent, high-volume B2B customers who often purchase on service contracts.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">👗</span>
+      <span class="tag">Commercial</span>
+      <h3>Laundry & Dry Cleaning</h3>
+      <p>Commercial laundry facilities use soft water to reduce detergent consumption, protect fabrics, and extend machine life. Military bases, prisons, and large apartment complexes are reliable institutional buyers.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">B. Industrial Boiler Salt — Pellets/Tablets</h3>
+  <p class="body">Boilers in industrial settings are extremely sensitive to scale buildup caused by hard water. Scale reduces heat transfer efficiency, increases energy costs, and can cause catastrophic equipment failure. Salt-based water treatment (regenerating ion exchange resins) is the standard solution.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🏭</span>
+      <span class="tag">Manufacturing</span>
+      <h3>Power Plants & Steam Generation</h3>
+      <p>Power generation boilers require large volumes of high-purity softener salt for feedwater preparation. Scale of just 1mm on boiler tubes can increase fuel consumption by 7–8%. Major utilities and independent power producers are long-term contract customers.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🍺</span>
+      <span class="tag">Food & Beverage</span>
+      <h3>Breweries, Beverage & Dairy</h3>
+      <p>Food-grade water quality is mandatory. Breweries, soft drink bottlers, dairy processors, and juice manufacturers all require softened, treated water for product quality. FDA-grade salt documentation required.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💊</span>
+      <span class="tag">Pharmaceutical</span>
+      <h3>Pharmaceutical Manufacturing</h3>
+      <p>USP-grade purified water is required for drug manufacturing. Softener salt used in pharmaceutical water systems must meet stringent purity specifications. Premium pricing and consistent quality documentation are paramount.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧪</span>
+      <span class="tag">Chemical</span>
+      <h3>Chemical Processing Plants</h3>
+      <p>Beyond chlor-alkali production, chemical plants use softener salt in process water systems, cooling towers, and steam generation. High volume, consistent specifications, and quarterly contract purchasing.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏗️</span>
+      <span class="tag">Heavy Industry</span>
+      <h3>Steel, Pulp & Paper, Textiles</h3>
+      <p>These industries use massive volumes of process water requiring softening. Scale prevention in heat exchangers and cooling systems is critical to operational efficiency. Large industrial distributors typically service these sectors.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌊</span>
+      <span class="tag">Municipal</span>
+      <h3>Municipal Water Treatment</h3>
+      <p>City water utilities use salt in ion exchange processes to treat distribution system water, preventing scale buildup in pipes. These are government contracts — slow to secure but extremely stable long-term revenue.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">C. De-icing / Road Salt — Raw & Treated</h3>
+  <p class="body">The largest volume application by far. Road salt is used by state DOTs, municipalities, airport authorities, private contractors, and property management companies. While margins are lower, the scale of volume is enormous. This is primarily bulk rock salt or solar salt.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🛣️</span>
+      <span class="tag">Municipal</span>
+      <h3>State & Local DOTs</h3>
+      <p>State Departments of Transportation are the single largest buyers of de-icing salt, purchasing through annual public bids. These contracts can be millions of tons and require established logistics networks. Competitive but extremely high-volume.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">✈️</span>
+      <span class="tag">Aviation</span>
+      <h3>Airport Authorities</h3>
+      <p>Airports use specialized de-icing compounds. Salt-based products are used for runway perimeter roads and vehicle areas. Federal safety regulations govern airside de-icing, but general aviation and commercial airports buy significant quantities.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏢</span>
+      <span class="tag">Private</span>
+      <h3>Property Management & HOAs</h3>
+      <p>Commercial real estate firms, shopping centers, apartment complexes, and HOAs in northern states purchase de-icing salt through landscape contractors or directly. This is a fragmented but high-margin end-market.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌿</span>
+      <span class="tag">Specialty</span>
+      <h3>Eco-Friendly Blended Salt</h3>
+      <p>A growing niche: salt blended with calcium magnesium acetate (CMA) or other eco-additives for use in environmentally sensitive areas. Commands premium pricing and growing regulatory tailwinds in states restricting pure NaCl use.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">D. Additional Niche Applications</h3>
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🐄</span>
+      <span class="tag">Agriculture</span>
+      <h3>Animal Feed & Livestock</h3>
+      <p>Salt blocks, loose minerals, and feed-grade salt for cattle, horses, swine, and poultry nutrition. Sold through agricultural co-ops, farm supply stores (Tractor Supply Co.), and feed distributors.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌾</span>
+      <span class="tag">Agriculture</span>
+      <h3>Soil Treatment & Irrigation</h3>
+      <p>Used in specialty soil amendments and to control specific soil chemistry in agriculture. Niche market but can be served with the same raw salt supply.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🛢️</span>
+      <span class="tag">Energy</span>
+      <h3>Oil & Gas Drilling</h3>
+      <p>Salt is used to weight drilling fluids (muds), stabilize boreholes, and manage well pressure. Offshore and onshore drilling operations consume large volumes of salt. Requires specific size gradations.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧴</span>
+      <span class="tag">Personal Care</span>
+      <h3>Cosmetics & Spa Products</h3>
+      <p>High-purity solar sea salt for bath salts, scrubs, and spa treatments. Premium pricing, small volumes, but excellent margins. Egyptian sea salt can be marketed as a premium origin product.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧊</span>
+      <span class="tag">Food</span>
+      <h3>Food Processing & Preservation</h3>
+      <p>Meat curing, cheese production, pickling, fish processing, and snack manufacturing all require industrial-grade food salt. Requires FDA food-grade certification.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔬</span>
+      <span class="tag">Specialty</span>
+      <h3>Water Regeneration Tablets</h3>
+      <p>Compact compressed salt tablets specifically designed for dishwashers and certain European-style water softeners. Growing market as dishwasher penetration rises and European appliance brands gain U.S. market share.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: EGYPT ADVANTAGE -->
+<section id="egypt-advantage">
+  <span class="section-label">Section 03</span>
+  <h2 class="section-title">The Egypt Supply Advantage</h2>
+  <p class="section-intro">Egypt is already an established and recognized U.S. salt supplier, holding 11% of U.S. imports. Your factory partnership is not a speculative bet — it builds on a proven trade relationship with inherent strategic advantages.</p>
+
+  <div class="two-col">
+    <div>
+      <h3 class="sub">Why Egyptian Salt is Competitive</h3>
+      <ul class="styled check">
+        <li><strong>Solar evaporation method</strong> — Egypt's hot, arid climate and Red Sea / Mediterranean coastlines create near-perfect conditions for cost-efficient solar salt production. Energy costs are near-zero for the evaporation process.</li>
+        <li><strong>High natural purity</strong> — Egyptian solar salt typically achieves 99.5–99.8% NaCl purity, suitable for water softener applications without expensive additional refining.</li>
+        <li><strong>Established export infrastructure</strong> — Egypt already exports significant volumes to the U.S. Customs brokers, shipping lanes, and documentation processes are well-understood.</li>
+        <li><strong>Competitive FOB pricing</strong> — Egyptian salt export prices averaged approximately $210/ton in 2024, significantly lower than domestic U.S. production costs for comparable grades.</li>
+        <li><strong>Unlimited production scalability</strong> — Solar evaporation salt pans are scalable. Your partner factory can ramp production to meet growing U.S. demand without major capex constraints.</li>
+        <li><strong>Processing capability</strong> — Pelletizing and tablet compression from refined salt is a well-established process. Your partner already has this capability, meaning you're not importing commodity raw material but finished value-added product.</li>
+        <li><strong>Red Sea port access</strong> — Direct access to major export ports (Port Said, Alexandria, Ain Sokhna) with frequent container shipping routes to U.S. East and Gulf Coast ports.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub">Product Grades Your Factory Can Supply</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Purity</th><th>Target Market</th><th>Price Tier</th></tr></thead>
+          <tbody>
+            <tr><td>Water Softener Pellets</td><td>≥99.5%</td><td>Residential, Commercial</td><td><span class="badge badge-green">Premium</span></td></tr>
+            <tr><td>Softener Tablets (dishwasher)</td><td>≥99.5%</td><td>Residential, Hospitality</td><td><span class="badge badge-green">Premium</span></td></tr>
+            <tr><td>Industrial Salt Pellets</td><td>≥99.0%</td><td>Boilers, Cooling Towers</td><td><span class="badge badge-blue">Mid-Market</span></td></tr>
+            <tr><td>Solar Crystals</td><td>≥99.0%</td><td>Water Softeners, Industrial</td><td><span class="badge badge-blue">Mid-Market</span></td></tr>
+            <tr><td>Food-Grade Salt</td><td>≥99.5%</td><td>Food Processing</td><td><span class="badge badge-green">Premium</span></td></tr>
+            <tr><td>Raw / Bulk Rock Salt</td><td>95–98%</td><td>De-icing, Chemical Feedstock</td><td><span class="badge badge-orange">Volume</span></td></tr>
+            <tr><td>Spa / Cosmetic Salt</td><td>≥99.8%</td><td>Beauty, Wellness</td><td><span class="badge badge-green">Ultra-Premium</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout teal" style="margin-top:20px;">
+        <strong>Strategic Recommendation:</strong> Lead with water softener pellets and industrial tablets. These command 3–5× the price per ton of raw bulk salt and are significantly more defensible against domestic competition due to processing complexity.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: COMPETITORS -->
+<section id="competitors">
+  <span class="section-label">Section 04</span>
+  <h2 class="section-title">Competitive Landscape</h2>
+  <p class="section-intro">The water softener salt market is dominated by a small number of major brands, but there is meaningful opportunity in regional distribution, private labeling, and underserved industrial segments.</p>
+
+  <h3 class="sub">Major Direct Competitors</h3>
+
+  <div class="comp-card">
+    <div class="comp-name">Morton Salt (K+S Group)</div>
+    <div class="comp-meta">MARKET LEADER · Parent: K+S AG (Germany) · Revenue: ~$1.5B+ (U.S. Salt operations)</div>
+    <div class="comp-desc">The dominant brand in U.S. consumer water softener salt. Morton's Clean and Protect and Pure & Natural lines are available in virtually every hardware store, home improvement center, and grocery store nationwide. They produce evaporated pellets domestically and have deep retail relationships with Home Depot, Walmart, Target, and Ace Hardware.</div>
+    <div class="comp-weakness">⚠ Weakness: Premium brand premium price. No private-label flexibility. Minimal direct industrial service. Domestic production limits flexibility during supply disruptions.</div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-name">Diamond Crystal (Cargill Inc.)</div>
+    <div class="comp-meta">MAJOR COMPETITOR · Parent: Cargill Inc. · Revenue: Undisclosed (Cargill is private)</div>
+    <div class="comp-desc">Diamond Crystal is the second major consumer brand, known for its Bright & Soft and Iron Fighter pellet lines with 99.8% purity. Cargill uses its enormous agricultural commodity infrastructure for distribution. Available at Tractor Supply, Home Depot, and Amazon.</div>
+    <div class="comp-weakness">⚠ Weakness: Limited commercial/industrial focus at the product level. Brand locked to retail channel. Higher consumer price points create room for competitive alternatives.</div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-name">Compass Minerals International</div>
+    <div class="comp-meta">MAJOR COMPETITOR · NYSE: CMP · Revenue: ~$1.2B</div>
+    <div class="comp-desc">One of the largest U.S. salt producers with significant rock salt and solar salt operations. Dominates the highway de-icing segment through its Goderich, Ontario underground mine. Also produces Suresoft water softener salt for consumer markets. Strong presence in the Midwest and Northeast.</div>
+    <div class="comp-weakness">⚠ Weakness: Primarily focused on bulk/de-icing. Consumer water softener portfolio is secondary. Regional concentration (Midwest/Northeast) leaves gaps in South/Southwest.</div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-name">Kissner Group Holdings</div>
+    <div class="comp-meta">REGIONAL COMPETITOR · Private · Primarily Northeast/Midwest</div>
+    <div class="comp-desc">A regional producer and packager with facilities in Ohio and Ontario. Produces water softener salt under private-label agreements as well as their own brand. Notable for biodegradable de-icing salt innovation. Primarily serves the eastern half of the U.S.</div>
+    <div class="comp-weakness">⚠ Weakness: Limited geographic reach. No meaningful presence west of the Mississippi. Private-label focus means no brand equity build.</div>
+  </div>
+
+  <div class="comp-card">
+    <div class="comp-name">North American Salt Company / Stone Canyon Industries</div>
+    <div class="comp-meta">COMPETITOR · Private · Acquired K+S Americas operations 2021</div>
+    <div class="comp-desc">Operates mining and solar salt production across multiple U.S. states. Primarily serves industrial and de-icing markets. Significant bulk salt capacity with regional distribution networks.</div>
+    <div class="comp-weakness">⚠ Weakness: Weak consumer brand. Limited product innovation. Primarily commodity-focused.</div>
+  </div>
+
+  <h3 class="sub">Your Competitive Positioning</h3>
+  <div class="callout navy">
+    <strong>The White Space:</strong> None of the major competitors source Egyptian solar salt. None offer a fully private-label, flexible-volume water softener pellet from an import partner with production scalability. Your entry point is as a <em>brand-agnostic, private-label importer-distributor</em> — serving regional distributors, water treatment dealers, car wash chains, and industrial buyers who need reliable supply without paying the Morton/Diamond Crystal brand premium.
+  </div>
+
+  <h3 class="sub">Competitive Pricing Benchmarks (Retail)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Product</th><th>Retail Price/40lb Bag</th><th>Estimated Wholesale/Ton</th><th>Market Position</th></tr></thead>
+      <tbody>
+        <tr><td>Morton Clean & Protect Pellets</td><td>$18–$25</td><td>$280–$380</td><td>Premium brand</td></tr>
+        <tr><td>Diamond Crystal Bright & Soft Pellets</td><td>$16–$23</td><td>$260–$360</td><td>Premium brand</td></tr>
+        <tr><td>Store Brand / Private Label Pellets</td><td>$12–$17</td><td>$180–$260</td><td>Value tier</td></tr>
+        <tr><td>Solar Crystals (various brands)</td><td>$10–$15</td><td>$150–$220</td><td>Economy</td></tr>
+        <tr><td>Bulk Industrial Salt (per ton)</td><td>N/A - contract</td><td>$80–$150</td><td>Commodity</td></tr>
+        <tr><td>Road Salt / De-icing (per ton)</td><td>N/A - contract</td><td>$50–$90</td><td>Commodity</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 5: REGULATIONS -->
+<section id="regulations">
+  <span class="section-label">Section 05</span>
+  <h2 class="section-title">Regulatory & Import Requirements</h2>
+  <p class="section-intro">Importing salt into the U.S. involves multiple regulatory bodies. Industrial (non-food) salt has fewer hurdles than food-grade, but both are manageable with proper preparation.</p>
+
+  <h3 class="sub">Regulatory Bodies Involved</h3>
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🏛️</span>
+      <h3>U.S. Customs & Border Protection (CBP)</h3>
+      <p>Primary gatekeeper for all imports. Requires proper HTS code classification, commercial invoice, bill of lading, packing list, and country of origin documentation. All entries are filed electronically through the Automated Commercial Environment (ACE) system.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💊</span>
+      <h3>FDA (Food & Drug Administration)</h3>
+      <p>Required for food-grade and water softener salt. Foreign manufacturer must register with FDA. Prior Notice must be filed 2–8 hours before arrival (mode dependent). CGMP (Current Good Manufacturing Practice) compliance required. GRAS status applies to standard NaCl.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔒</span>
+      <h3>Foreign Supplier Verification Program (FSVP)</h3>
+      <p>You (the importer) must maintain records proving your Egyptian supplier meets FDA safety standards. This requires annual verification activities, including risk-based supplier audits or Certificate of Analysis documentation for each shipment.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📋</span>
+      <h3>NSF International Certification</h3>
+      <p>For water softener salt specifically, NSF/ANSI Standard 60 certification is highly recommended and often required by water softener manufacturers. NSF certification validates that the salt meets safety and purity requirements for use in potable water treatment systems.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">HTS Classification for Salt</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Product Type</th><th>HTS Code</th><th>Standard Duty Rate</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Table salt and pure NaCl</td><td>2501.00.0000</td><td>Free (0%)</td><td>Subject to verification of classification</td></tr>
+        <tr><td>De-icing salt (rock salt)</td><td>2501.00.1000</td><td>Free (0%)</td><td>Must be "denatured" or crude</td></tr>
+        <tr><td>Salt for water softeners (evaporated)</td><td>2501.00.2000</td><td>Free (0%)</td><td>Verify sub-classification with broker</td></tr>
+        <tr><td>Industrial salt, NEC</td><td>2501.00.5000</td><td>Free (0%)</td><td>Non-food grade industrial</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Good News on Tariffs:</strong> Salt (NaCl) falls under HTS Chapter 25 and is generally imported duty-free (0%) from Egypt under the general MFN (Most Favored Nation) rate. Egypt does not benefit from a formal Free Trade Agreement with the U.S., but the natural 0% rate on salt makes this a non-issue. Always verify current tariff schedules with a licensed customs broker given the evolving U.S. trade policy environment.
+  </div>
+
+  <h3 class="sub">Step-by-Step Import Compliance Process</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><div class="step-body"><h4>Register Egyptian Factory with FDA</h4><p>The Egyptian manufacturing facility must register with the FDA Food Facility Registration system (even for water softener/industrial salt if any food-grade product may be produced in the same facility). Registration is free and done online at FDA.gov.</p></div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-body"><h4>Establish Your FSVP Program</h4><p>As the U.S. importer, you must implement a Foreign Supplier Verification Program. This includes annual hazard analysis, verification activities (CoA review, audits), and record-keeping for each shipment and product line.</p></div></div>
+    <div class="step"><div class="step-num">03</div><div class="step-body"><h4>Obtain NSF/ANSI 60 Certification for Softener Salt</h4><p>Have your water softener pellets and tablets tested and certified by NSF International. This is a market-access requirement for most retail channels and is highly preferred by commercial buyers. Annual renewal required.</p></div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-body"><h4>Get Certificate of Analysis (CoA) for Each Shipment</h4><p>Egyptian factory must issue a CoA for every shipment showing NaCl purity, moisture content, trace mineral analysis, and any additives. CoAs should be from an ISO-accredited laboratory.</p></div></div>
+    <div class="step"><div class="step-num">05</div><div class="step-body"><h4>File ISF (Importer Security Filing) for Ocean Shipments</h4><p>Required for all ocean freight 24 hours before cargo loading. Filed by your licensed customs broker. Failure results in $5,000 penalty per violation.</p></div></div>
+    <div class="step"><div class="step-num">06</div><div class="step-body"><h4>Submit FDA Prior Notice</h4><p>Must be submitted 2–8 hours before shipment arrival (8 hours for ocean freight). Filed simultaneously with CBP entry in most cases through the ACE system.</p></div></div>
+    <div class="step"><div class="step-num">07</div><div class="step-body"><h4>Customs Entry Filing by Licensed Broker</h4><p>Within 15 calendar days of arrival at U.S. port. Requires commercial invoice, bill of lading, packing list, country of origin certificate, and FDA Prior Notice Confirmation Number.</p></div></div>
+    <div class="step"><div class="step-num">08</div><div class="step-body"><h4>State & Local Compliance</h4><p>Some states have specific salt restrictions (e.g., California, Michigan limiting salt-based softeners in certain municipalities). Know your target markets' local regulations before entering those markets.</p></div></div>
+  </div>
+
+  <h3 class="sub">Required Documents Per Shipment</h3>
+  <ul class="styled check">
+    <li>Commercial Invoice (quantity, value, HTS codes, country of origin, parties)</li>
+    <li>Bill of Lading (or Airway Bill for air freight)</li>
+    <li>Packing List (detailed package dimensions, weights, lot numbers)</li>
+    <li>Certificate of Origin (from Egyptian chamber of commerce)</li>
+    <li>Certificate of Analysis (from ISO-accredited Egyptian lab)</li>
+    <li>FDA Prior Notice Confirmation Number</li>
+    <li>Importer Security Filing confirmation (ocean freight)</li>
+    <li>FDA Food Facility Registration number (food-grade products)</li>
+    <li>NSF Certification documentation (water softener products)</li>
+  </ul>
+</section>
+
+<!-- SECTION 6: SALES CHANNELS -->
+<section id="channels">
+  <span class="section-label">Section 06</span>
+  <h2 class="section-title">Sales Channels & Distribution</h2>
+  <p class="section-intro">A multi-channel distribution strategy is critical for capturing multiple segments. Different product grades require different channel approaches.</p>
+
+  <h3 class="sub">Channel 1 — Wholesale Distributors (Primary Launch Channel)</h3>
+  <p class="body">Partnering with established regional distributors who already have relationships with hardware stores, plumbing suppliers, industrial buyers, and water treatment dealers is the fastest path to market with lowest upfront sales cost. Your margin will be compressed, but distribution velocity is high.</p>
+  <ul class="styled">
+    <li><strong>Water Treatment Distributors</strong> — Serve plumbers, water treatment dealers, and commercial accounts. Examples: Regional WQA (Water Quality Association) members, local Culligan/EcoWater distributors who may carry competitive brands.</li>
+    <li><strong>Janitorial/Industrial Supply Distributors</strong> — Grainger, MSC Industrial, Fastenal, and their regional equivalents service facility managers who buy water treatment supplies in bulk.</li>
+    <li><strong>Agricultural Co-ops & Farm Supply Distributors</strong> — For animal-grade and agricultural salt. Farm Bureau networks, Tractor Supply's wholesale program.</li>
+    <li><strong>Chemical Distributors</strong> — Univar Solutions, Brenntag North America — both have massive industrial salt distribution networks and existing relationships with industrial buyers.</li>
+  </ul>
+
+  <h3 class="sub">Channel 2 — Direct B2B Sales (Highest Margin)</h3>
+  <p class="body">Direct contracts with large institutional and industrial buyers eliminate distributor margin and create long-term revenue stability. Requires a dedicated outside sales team or manufacturer's rep network.</p>
+  <ul class="styled">
+    <li><strong>Car Wash Chains</strong> — National chains (Mister Car Wash, Wash Depot, etc.) need consistent softener salt supply. One contract can be 500+ tons/month.</li>
+    <li><strong>Hotel & Resort Chains</strong> — Marriott, Hilton, Hyatt property management teams. Target their regional facilities managers and procurement departments.</li>
+    <li><strong>Food & Beverage Manufacturers</strong> — Breweries, bottling plants, dairy processors. Require food-grade certification and reliable supply.</li>
+    <li><strong>Industrial Facilities</strong> — Power plants, chemical plants, manufacturing facilities. Long procurement cycles but long contract durations (1–3 years).</li>
+    <li><strong>Municipal Utilities</strong> — State and local government water treatment plants. Requires RFP/bid participation, but contracts are stable and renewing.</li>
+  </ul>
+
+  <h3 class="sub">Channel 3 — Private Label for Retailers</h3>
+  <p class="body">Major retailers source private-label salt from third-party suppliers. This is a high-volume, lower-margin but stable channel that leverages your factory's production capacity.</p>
+  <ul class="styled">
+    <li><strong>Home Improvement Centers</strong> — Home Depot and Lowe's both carry store-brand and private-label water softener products alongside Morton and Diamond Crystal.</li>
+    <li><strong>Warehouse Clubs</strong> — Costco and Sam's Club sell salt in bulk under their own or exclusive brands. High-volume, tight margins, but enormous scale.</li>
+    <li><strong>Regional Hardware Chains</strong> — Ace Hardware, True Value, Do It Best — all have cooperative private-label programs accessible to qualified suppliers.</li>
+    <li><strong>Grocery Chains</strong> — Kroger, Publix, H-E-B, regional chains stock store-brand softener salt.</li>
+  </ul>
+
+  <h3 class="sub">Channel 4 — E-Commerce & Direct-to-Consumer</h3>
+  <p class="body">A growing channel for water softener salt, especially subscription-based delivery services targeting homeowners.</p>
+  <ul class="styled">
+    <li><strong>Amazon FBA/FBM</strong> — List water softener pellets with Amazon fulfillment. High competition but strong search intent. Can launch under own brand with competitive pricing.</li>
+    <li><strong>Subscription Salt Delivery</strong> — Companies like SoftenerSalt.com, Blue Falls Manufacturing, and local salt delivery services are potential B2B wholesale customers.</li>
+    <li><strong>Own DTC Website</strong> — Build a brand website for both B2B wholesale inquiries and direct consumer purchases. Focus on SEO for "water softener salt delivery" terms.</li>
+  </ul>
+
+  <h3 class="sub">Channel 5 — Water Treatment Dealers & Service Companies</h3>
+  <p class="body">Independent water treatment dealers (who sell and service residential and commercial water softener systems) are prime customers. They need consistent salt supply for their service routes.</p>
+  <ul class="styled">
+    <li>The Water Quality Association (WQA) has 2,500+ member companies — an excellent prospect list.</li>
+    <li>Service dealers typically sell salt at retail prices while buying wholesale, creating strong margins for both parties.</li>
+    <li>Offer co-branded packaging options to give dealers their own branded salt product.</li>
+  </ul>
+</section>
+
+<!-- SECTION 7: STRATEGY -->
+<section id="strategy">
+  <span class="section-label">Section 07</span>
+  <h2 class="section-title">Go-to-Market Strategy</h2>
+  <p class="section-intro">A phased market entry strategy reduces upfront risk, proves the model at smaller scale, and builds the infrastructure needed for national reach.</p>
+
+  <h3 class="sub">Phase 1 — Foundation (Months 1–6): Compliance & First Sales</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Regulatory Foundation</h4><p>Register Egyptian factory with FDA. Engage a licensed customs broker with food/industrial salt experience. Establish FSVP program. Begin NSF/ANSI 60 certification process for softener pellets (3–6 months lead time). Hire or retain an import compliance consultant.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Initial Test Shipment</h4><p>Import one 20-foot container (~20 tons) of water softener pellets through your target East or Gulf Coast port. Use this shipment to verify all compliance documentation, test the logistics chain, and validate product quality with U.S. lab testing.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Secure Warehouse & Repackaging Partner</h4><p>Identify a co-packer or 3PL warehouse in a strategic location (e.g., Florida, Georgia, Texas, or New Jersey) capable of repackaging bulk salt into 40 lb or 50 lb retail bags. This is essential for serving the water softener channel.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Land First 5 Anchor Customers</h4><p>Target car wash chains, regional water treatment dealers, or a single mid-size industrial facility. These anchor customers validate your supply chain and generate initial revenue to fund growth. Offer introductory pricing.</p></div></div>
+  </div>
+
+  <h3 class="sub">Phase 2 — Growth (Months 7–18): Scale Distribution</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Sign Regional Wholesale Distributors</h4><p>Sign 2–4 regional distributors in high-value markets (Southeast, Southwest, Mid-Atlantic). Provide marketing support, volume incentives, and co-branded packaging options.</p></div></div>
+    <div class="step"><div class="step-num">6</div><div class="step-body"><h4>Launch Amazon Storefront</h4><p>List water softener pellets on Amazon under your brand. Use Fulfilled by Amazon (FBA) from your 3PL warehouse. Target water softener salt keywords. Budget $3,000–$5,000/month for launch PPC campaigns.</p></div></div>
+    <div class="step"><div class="step-num">7</div><div class="step-body"><h4>Pursue Industrial Direct Contracts</h4><p>Develop relationships with 2–3 large industrial buyers (food & beverage, power generation). These long-term contracts provide revenue stability to underpin more speculative channel investments.</p></div></div>
+    <div class="step"><div class="step-num">8</div><div class="step-body"><h4>Add De-icing Product Line</h4><p>If Phase 1 exceeds volume targets, add a bulk de-icing salt product for municipal and commercial accounts. Participate in 2–3 state DOT bid processes to test the market.</p></div></div>
+  </div>
+
+  <h3 class="sub">Phase 3 — Scale (Months 19–36): National Reach</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">9</div><div class="step-body"><h4>Retail Private-Label Deals</h4><p>Approach regional grocery chains and hardware cooperatives for private-label softener salt supply agreements. These are high-volume, relationship-driven deals requiring proven track record.</p></div></div>
+    <div class="step"><div class="step-num">10</div><div class="step-body"><h4>Second Warehouse Location</h4><p>Open a second warehouse in the Midwest or Southwest to reduce shipping costs and lead times to the heartland of U.S. hard water territory (the Western and Midwestern states).</p></div></div>
+    <div class="step"><div class="step-num">11</div><div class="step-body"><h4>Municipal De-icing Contracts</h4><p>Scale de-icing operations by winning 3–5 state or large municipal de-icing salt contracts. These require dedicated bulk logistics (bulk totes or direct bulk delivery capability).</p></div></div>
+  </div>
+
+  <h3 class="sub">Brand Strategy</h3>
+  <div class="two-col">
+    <div>
+      <h4 style="font-weight:600;margin-bottom:10px;color:var(--text-dark);">Your Own Brand (Long-Term)</h4>
+      <p class="body">Create a consumer-facing brand for water softener salt that leverages the Egyptian Red Sea origin as a quality differentiator. Position it between private-label pricing and Morton/Diamond Crystal premium. Something like "Red Sea Pure" or "Nile Crystal" can be memorable and distinctive.</p>
+    </div>
+    <div>
+      <h4 style="font-weight:600;margin-bottom:10px;color:var(--text-dark);">Private Label First (Near-Term)</h4>
+      <p class="body">In the early phase, offer private-label manufacturing services to regional distributors, water treatment dealers, and retailers. This builds volume and cash flow without the marketing investment required to build a consumer brand. You manufacture; they brand.</p>
+    </div>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar"><div class="pillar-num">01</div><h4>Quality Differentiation</h4><p>Lead with NSF-certified, 99.5%+ purity. Be auditable, transparent, documentable.</p></div>
+    <div class="pillar"><div class="pillar-num">02</div><h4>Supply Reliability</h4><p>Unlimited Egyptian production capacity = no stock-outs. Offer service guarantees competitors cannot match.</p></div>
+    <div class="pillar"><div class="pillar-num">03</div><h4>Price Competitiveness</h4><p>Egyptian solar salt FOB cost advantage vs. U.S. domestic production enables consistent undercutting of major brands at wholesale.</p></div>
+    <div class="pillar"><div class="pillar-num">04</div><h4>Flexibility</h4><p>Offer custom packaging sizes, private labels, and product specifications. Major producers do not accommodate this.</p></div>
+    <div class="pillar"><div class="pillar-num">05</div><h4>Relationship Sales</h4><p>Long-term B2B relationships with industrial and institutional buyers through dedicated account management.</p></div>
+  </div>
+</section>
+
+<!-- SECTION 8: OPERATIONS & LOGISTICS -->
+<section id="operations">
+  <span class="section-label">Section 08</span>
+  <h2 class="section-title">Operations & Logistics</h2>
+  <p class="section-intro">Salt is a high-weight, low-value commodity (per kg) where logistics costs are a primary driver of profitability. Strategic port selection and warehousing are critical competitive factors.</p>
+
+  <div class="two-col">
+    <div>
+      <h3 class="sub">Shipping Routes from Egypt</h3>
+      <ul class="styled">
+        <li><strong>Port Said → U.S. East Coast</strong> — Transit ~21–28 days. Primary route through Suez Canal. Best for serving Florida, Georgia, Carolinas, Mid-Atlantic, Northeast. Ports: Savannah GA, Miami FL, Baltimore MD, Norfolk VA.</li>
+        <li><strong>Alexandria / Ain Sokhna → U.S. Gulf Coast</strong> — Transit ~25–35 days. Serves Texas, Louisiana, Alabama. Ports: Houston TX, New Orleans LA, Mobile AL. Good for industrial/chemical sector customers.</li>
+        <li><strong>Container vs. Bulk</strong> — Water softener pellets ship in 20- or 40-foot containers (bagged product). Raw/de-icing salt ships in bulk carriers (cheaper per ton but requires bulk terminal infrastructure).</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub">Recommended U.S. Warehouse Locations</h3>
+      <ul class="styled">
+        <li><strong>Savannah, GA or Jacksonville, FL</strong> — Excellent port access, lower real estate costs, central to the Southeast. Florida is a major water softener market due to hard water.</li>
+        <li><strong>Houston, TX</strong> — Gateway to the South and Southwest industrial markets. Large petrochemical and industrial sector concentration.</li>
+        <li><strong>Baltimore or Philadelphia, PA</strong> — Access to Mid-Atlantic and Northeast markets. Dense population with hard water.</li>
+        <li><strong>Chicago, IL (Phase 2)</strong> — Midwest hub with rail connections. Central to the Great Lakes region — historically the largest U.S. softener salt market.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">Packaging Requirements by Market</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Channel</th><th>Package Format</th><th>Required Labeling</th><th>Pack Size</th></tr></thead>
+      <tbody>
+        <tr><td>Retail (consumer)</td><td>Poly woven bag with gusset</td><td>NSF logo, NaCl %, usage instructions, brand</td><td>40 lb / 50 lb</td></tr>
+        <tr><td>Water treatment dealers</td><td>Poly bag or pallet-wrap</td><td>Product specs, CoA reference, lot number</td><td>40–50 lb bags, pallet</td></tr>
+        <tr><td>Commercial/B2B direct</td><td>Super sacks (bulk bags)</td><td>Product name, weight, lot, CoA</td><td>1 ton / 2,000 lb</td></tr>
+        <tr><td>Industrial</td><td>Super sacks or bulk delivery</td><td>SDS (Safety Data Sheet), specifications</td><td>Bulk tons</td></tr>
+        <tr><td>De-icing (municipal)</td><td>Bulk (truck/rail)</td><td>Product name, weight, origin</td><td>Bulk tons</td></tr>
+        <tr><td>Dishwasher tablets</td><td>Retail box or resealable bag</td><td>NSF, usage, weight, brand</td><td>1 kg, 2 kg, 5 kg</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Co-Packing Strategy:</strong> Rather than investing in your own packaging equipment immediately, partner with a U.S.-based co-packer (contract packager) who can receive your bulk containers from Egypt, bag/package to your specifications, and palletize for distribution. This keeps your fixed costs low in the early years and preserves working capital for inventory and sales.
+  </div>
+</section>
+
+<!-- SECTION 9: FINANCIALS -->
+<section id="financial">
+  <span class="section-label">Section 09</span>
+  <h2 class="section-title">Financial Projections & Pricing</h2>
+  <p class="section-intro">Indicative economics for a water softener salt import business. Actual figures will vary based on shipping rates, warehouse locations, volume, and channel mix.</p>
+
+  <h3 class="sub">Unit Economics — Water Softener Pellets (Per Ton)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Cost Element</th><th>Estimated Range</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Egyptian Factory Cost (FOB)</td><td>$80–$130/ton</td><td>Processed pellets, FOB Egyptian port</td></tr>
+        <tr><td>Ocean Freight (Egypt → U.S. Port)</td><td>$50–$90/ton</td><td>Container, variable by market rate</td></tr>
+        <tr><td>U.S. Port Fees & Customs</td><td>$15–$25/ton</td><td>Terminal handling, broker fees</td></tr>
+        <tr><td>U.S. Inland Transport</td><td>$20–$40/ton</td><td>Port to warehouse, by location</td></tr>
+        <tr><td>Warehousing & Handling</td><td>$15–$30/ton</td><td>3PL per ton throughput</td></tr>
+        <tr><td>Repackaging (if needed)</td><td>$20–$40/ton</td><td>Into 40 lb retail bags</td></tr>
+        <tr><td>NSF/Compliance (amortized)</td><td>$5–$10/ton</td><td>Certification & testing costs spread over volume</td></tr>
+        <tr><td style="font-weight:700;">Total Landed & Packed Cost</td><td style="font-weight:700;">$205–$365/ton</td><td>Full delivered cost to warehouse</td></tr>
+        <tr><td>Wholesale Selling Price</td><td>$320–$480/ton</td><td>Depending on channel and grade</td></tr>
+        <tr><td style="font-weight:700;color:#15803d;">Gross Margin</td><td style="font-weight:700;color:#15803d;">$80–$180/ton (20–45%)</td><td>Variable by channel</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">Revenue Projections — Conservative Scenario</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Year</th><th>Volume (Tons/Yr)</th><th>Avg Selling Price/Ton</th><th>Gross Revenue</th><th>Gross Margin (~30%)</th></tr></thead>
+      <tbody>
+        <tr><td>Year 1</td><td>500–1,000</td><td>$380</td><td>$190,000–$380,000</td><td>$57,000–$114,000</td></tr>
+        <tr><td>Year 2</td><td>2,000–4,000</td><td>$370</td><td>$740,000–$1,480,000</td><td>$222,000–$444,000</td></tr>
+        <tr><td>Year 3</td><td>6,000–10,000</td><td>$360</td><td>$2,160,000–$3,600,000</td><td>$648,000–$1,080,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout teal">
+    <strong>Note on Industrial Salt:</strong> Adding bulk industrial/de-icing salt dramatically increases tonnage at lower margins (~10–15%). A blended business (60% water softener, 40% industrial/bulk) can achieve much higher total revenue with acceptable blended margins. Year 3 revenues of $5M–$10M+ are achievable with proper execution and working capital.
+  </div>
+
+  <h3 class="sub">Startup Capital Requirements (Estimated)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Estimated Cost</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Initial Inventory (2 containers)</td><td>$40,000–$80,000</td><td>2 × 20-ft containers, fully landed</td></tr>
+        <tr><td>Legal & Compliance Setup</td><td>$15,000–$30,000</td><td>FSVP, FDA registration, customs broker retainer</td></tr>
+        <tr><td>NSF Certification</td><td>$5,000–$15,000</td><td>Testing and certification fees</td></tr>
+        <tr><td>Packaging Design & Samples</td><td>$5,000–$10,000</td><td>Brand development, bag samples</td></tr>
+        <tr><td>Sales & Marketing (Yr 1)</td><td>$25,000–$50,000</td><td>Trade shows, website, digital ads, rep fees</td></tr>
+        <tr><td>Working Capital (operating)</td><td>$50,000–$100,000</td><td>30–60 day receivables float</td></tr>
+        <tr><td style="font-weight:700;">Total Estimated Startup Capital</td><td style="font-weight:700;">$140,000–$285,000</td><td>Conservative to comfortable launch</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 10: RISKS -->
+<section id="risks">
+  <span class="section-label">Section 10</span>
+  <h2 class="section-title">Risk Assessment</h2>
+  <p class="section-intro">Understanding and proactively managing risks is essential for sustained success in an import-dependent commodity business.</p>
+
+  <h3 class="sub">Risk Heat Map</h3>
+  <div class="risk-row"><div class="risk-label">Ocean Freight Rate Volatility</div><div class="risk-bar-wrap"><div class="risk-bar risk-high" style="width:80%"></div></div><div class="risk-val">HIGH</div></div>
+  <div class="risk-row"><div class="risk-label">U.S. Tariff Policy Changes</div><div class="risk-bar-wrap"><div class="risk-bar risk-high" style="width:75%"></div></div><div class="risk-val">HIGH</div></div>
+  <div class="risk-row"><div class="risk-label">Domestic Competition Price War</div><div class="risk-bar-wrap"><div class="risk-bar risk-med" style="width:60%"></div></div><div class="risk-val">MEDIUM</div></div>
+  <div class="risk-row"><div class="risk-label">Egyptian Factory Quality Failure</div><div class="risk-bar-wrap"><div class="risk-bar risk-med" style="width:55%"></div></div><div class="risk-val">MEDIUM</div></div>
+  <div class="risk-row"><div class="risk-label">Regulatory Compliance Failure</div><div class="risk-bar-wrap"><div class="risk-bar risk-med" style="width:50%"></div></div><div class="risk-val">MEDIUM</div></div>
+  <div class="risk-row"><div class="risk-label">Currency (EGP/USD) Fluctuation</div><div class="risk-bar-wrap"><div class="risk-bar risk-med" style="width:45%"></div></div><div class="risk-val">MEDIUM</div></div>
+  <div class="risk-row"><div class="risk-label">Port Congestion / Supply Chain Delays</div><div class="risk-bar-wrap"><div class="risk-bar risk-med" style="width:45%"></div></div><div class="risk-val">MEDIUM</div></div>
+  <div class="risk-row"><div class="risk-label">State-Level Salt Softener Bans</div><div class="risk-bar-wrap"><div class="risk-bar risk-med" style="width:40%"></div></div><div class="risk-val">MEDIUM</div></div>
+  <div class="risk-row"><div class="risk-label">Mild Winter Seasons (de-icing segment)</div><div class="risk-bar-wrap"><div class="risk-bar risk-low" style="width:60%"></div></div><div class="risk-val">SEASONAL</div></div>
+  <div class="risk-row"><div class="risk-label">Product Liability / Quality Claim</div><div class="risk-bar-wrap"><div class="risk-bar risk-low" style="width:30%"></div></div><div class="risk-val">LOW</div></div>
+
+  <h3 class="sub" style="margin-top:36px;">Risk Mitigation Strategies</h3>
+  <ul class="styled warn">
+    <li><strong>Freight Rates:</strong> Sign 1-year freight contracts with carriers when rates are favorable. Develop relationships with multiple shipping lines (MSC, Hapag-Lloyd, CMA CGM, Maersk).</li>
+    <li><strong>Tariff Risk:</strong> Stay current with U.S. trade policy via USITC and CBP bulletins. Consult a trade attorney if new Section 232 or reciprocal tariff actions are announced. Salt historically has been tariff-exempt.</li>
+    <li><strong>Quality Risk:</strong> Implement in-factory quality audits, insist on pre-shipment inspection by an independent third party (SGS, Bureau Veritas), and hold 5% retainage on invoices pending U.S. lab confirmation.</li>
+    <li><strong>Regulatory Risk:</strong> Retain an FDA regulatory consultant or specialist customs broker from Day 1. Do not self-navigate FSVP or NSF certification processes.</li>
+    <li><strong>Currency Risk:</strong> Negotiate factory contracts in USD. This is standard practice in the Egyptian export market — most international salt contracts are USD-denominated.</li>
+    <li><strong>Environmental Regulation Risk:</strong> Begin developing or sourcing a low-sodium alternative (potassium chloride) for states with regulatory pressure. Being a proactive solution provider builds loyalty.</li>
+  </ul>
+</section>
+
+<!-- SECTION 11: SWOT -->
+<section id="swot">
+  <span class="section-label">Section 11</span>
+  <h2 class="section-title">SWOT Analysis</h2>
+  <p class="section-intro">A concise view of your strategic position as an Egyptian-sourced salt importer-distributor in the U.S. market.</p>
+
+  <div class="swot">
+    <div class="swot-cell swot-s">
+      <h4>Strengths</h4>
+      <ul>
+        <li>Direct factory partnership — no middleman cost</li>
+        <li>Egypt already a proven U.S. salt supplier (11% import share)</li>
+        <li>Scalable, unlimited supply capacity</li>
+        <li>Solar production = cost-efficient, eco-friendly narrative</li>
+        <li>Full product range: raw, crystals, pellets, tablets</li>
+        <li>Price advantage vs. domestic U.S. producers</li>
+        <li>Flexible to offer private-label manufacturing</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-w">
+      <h4>Weaknesses</h4>
+      <ul>
+        <li>No existing U.S. brand recognition</li>
+        <li>Longer lead times than domestic suppliers (3–5 weeks)</li>
+        <li>Freight cost volatility exposure</li>
+        <li>No existing U.S. distribution network at launch</li>
+        <li>Regulatory learning curve (FDA, NSF, FSVP)</li>
+        <li>Higher minimum order quantities than domestic buy</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-o">
+      <h4>Opportunities</h4>
+      <ul>
+        <li>Growing water softener salt market (6.5% CAGR)</li>
+        <li>85% of U.S. water is hard — structural demand</li>
+        <li>Private label demand from retailers is underserved</li>
+        <li>Industrial boiler salt segment is undercompeted</li>
+        <li>Car wash industry expansion creates new bulk buyers</li>
+        <li>E-commerce subscription salt delivery is growing</li>
+        <li>Eco-branded Egyptian Red Sea solar salt positioning</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-t">
+      <h4>Threats</h4>
+      <ul>
+        <li>Morton/Cargill price competition and retail exclusivity</li>
+        <li>New U.S. tariffs on salt imports (policy risk)</li>
+        <li>State-level bans on salt-based water softeners</li>
+        <li>Salt-free softener technology market share growth</li>
+        <li>Shipping lane disruptions (Suez Canal / Red Sea)</li>
+        <li>Domestic competition from shale brine producers</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 12: ACTION PLAN -->
+<section id="action">
+  <span class="section-label">Section 12</span>
+  <h2 class="section-title">90-Day Action Plan</h2>
+  <p class="section-intro">A concrete sequence of actions to move from concept to first commercial shipment within 90 days.</p>
+
+  <div class="highlight-box">
+    <h3>The 90-Day Mission</h3>
+    <p>Complete all regulatory registrations, establish your U.S. logistics infrastructure, secure at least two anchor B2B customers, and execute your first commercial import shipment — proving the supply chain end-to-end before scaling investment.</p>
+  </div>
+
+  <h3 class="sub">Days 1–30: Legal, Regulatory & Structure</h3>
+  <ul class="styled check">
+    <li>Form a U.S. LLC or corporation (Delaware or Florida recommended)</li>
+    <li>Open a U.S. business bank account and set up USD wire transfer capability</li>
+    <li>Engage a licensed customs broker specializing in food/agricultural/industrial imports</li>
+    <li>Register as U.S. Importer of Record with CBP</li>
+    <li>Initiate FDA Foreign Supplier facility registration for Egyptian factory</li>
+    <li>Begin FSVP program development with compliance consultant</li>
+    <li>Obtain product samples from Egyptian factory for U.S. lab testing (NaCl purity, trace minerals, moisture)</li>
+    <li>Draft supply agreement with Egyptian factory partner (pricing, specs, lead times, payment terms)</li>
+    <li>Apply for NSF/ANSI 60 certification (begin process — 3–6 month timeline)</li>
+    <li>Research and select 3PL warehouse partner near target port (Savannah or Jacksonville)</li>
+  </ul>
+
+  <h3 class="sub">Days 31–60: Sales Development & Logistics Setup</h3>
+  <ul class="styled check">
+    <li>Launch professional website with B2B wholesale inquiry form</li>
+    <li>Develop product catalog, pricing sheet, and technical data sheets</li>
+    <li>Join Water Quality Association (WQA) — access to 2,500+ industry members and buyer directory</li>
+    <li>Identify and contact 20 target B2B customers (water treatment dealers, car wash chains, industrial facilities)</li>
+    <li>Attend one regional water treatment or industrial trade show</li>
+    <li>Negotiate and sign 3PL warehouse agreement</li>
+    <li>Place first factory order — target 1–2 container minimum</li>
+    <li>Design product packaging for 40 lb retail bags (for future retail channel)</li>
+    <li>Obtain import surety bond (required for imports over $2,500)</li>
+    <li>Arrange cargo insurance for first shipment</li>
+  </ul>
+
+  <h3 class="sub">Days 61–90: First Shipment & Revenue</h3>
+  <ul class="styled check">
+    <li>Confirm ISF filing 24 hours before cargo load at Egyptian port</li>
+    <li>File FDA Prior Notice upon vessel departure</li>
+    <li>Coordinate customs broker for entry filing upon U.S. port arrival</li>
+    <li>Receive first shipment, inspect quality, conduct final U.S. lab testing</li>
+    <li>Deliver first orders to anchor customers</li>
+    <li>Collect testimonials and feedback for marketing materials</li>
+    <li>Place second factory order based on initial demand signals</li>
+    <li>Apply for commercial liability and product liability insurance</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Key Advisors to Hire:</strong> (1) Licensed Customs Broker with salt/food experience, (2) FDA Regulatory Consultant for FSVP program, (3) Trade Attorney for supply contract review, (4) Certified Public Accountant familiar with import/export tax treatment, (5) Sales rep or manufacturer's agent with water treatment industry connections.
+  </div>
+</section>
+
+<footer>
+  <div>
+    <span>U.S. Salt Import & Distribution</span> — Business Intelligence Report<br>
+    Prepared May 2026 · For Private Use Only
+  </div>
+  <div style="text-align:right;">
+    Sources: USGS Mineral Commodity Summaries · Allied Market Research<br>
+    Fortune Business Insights · Mordor Intelligence · Market Research Future<br>
+    FDA.gov · CBP.gov · IndexBox · Verified Market Reports
+  </div>
+</footer>
+
+</body>
+</html>
